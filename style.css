@@ -1,0 +1,146 @@
+:root {
+    --bg-color: #000000;
+    --calc-bg: #000000;
+    --text-primary: #ffffff;
+    --btn-num-bg: #333333;
+    --btn-num-active: #737373;
+    --btn-fn-bg: #a5a5a5;
+    --btn-fn-text: #000000;
+    --btn-fn-active: #d9d9d9;
+    --btn-op-bg: #ff9f0a;
+    --btn-op-text: #ffffff;
+    --btn-op-active: #fbc78d;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    font-family: -apple-system, BlinkMacSystemFont, "San Francisco", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    height: 100dvh; /* For mobile browsers */
+    overflow: hidden;
+    position: fixed;
+    width: 100%;
+}
+
+.calculator {
+    width: 100%;
+    height: 100%;
+    max-width: 800px;
+    display: flex;
+    flex-direction: column;
+    padding: 2vh 4vw;
+    background-color: var(--calc-bg);
+    padding-bottom: env(safe-area-inset-bottom, 20px);
+}
+
+.display {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: flex-end;
+    padding: 20px;
+    margin-bottom: 2dvh;
+}
+
+.previous-operand {
+    font-size: clamp(2rem, 4vw, 3rem);
+    color: rgba(255, 255, 255, 0.6);
+    min-height: 4rem;
+    font-weight: 300;
+}
+
+.current-operand {
+    font-size: clamp(5rem, 12vw, 8rem);
+    font-weight: 300;
+    line-height: 1;
+    letter-spacing: -2px;
+    word-break: break-all;
+    text-align: right;
+    transition: font-size 0.1s ease;
+}
+
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(5, 1fr);
+    gap: clamp(10px, 2vw, 20px);
+    aspect-ratio: 4 / 5;
+    max-height: 65vh;
+}
+
+.btn {
+    border: none;
+    border-radius: 50%;
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 400;
+    cursor: pointer;
+    transition: filter 0.2s, background-color 0.1s;
+    outline: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: inherit;
+}
+
+.btn:active {
+    filter: brightness(1.4);
+}
+
+.num {
+    background-color: var(--btn-num-bg);
+    color: var(--text-primary);
+}
+
+.fn {
+    background-color: var(--btn-fn-bg);
+    color: var(--btn-fn-text);
+}
+
+.op {
+    background-color: var(--btn-op-bg);
+    color: var(--btn-op-text);
+}
+
+.zero {
+    grid-column: span 2;
+    border-radius: 100px;
+    justify-content: flex-start;
+    padding-left: clamp(25px, 6vw, 40px);
+}
+
+/* Specific styling to ensure buttons are perfectly round except for the zero button */
+@media (orientation: landscape) {
+    .buttons {
+        max-height: 75vh;
+    }
+}
+
+@media (min-width: 768px) {
+    /* iPad optimizations */
+    .calculator {
+        padding: 40px;
+    }
+    .current-operand {
+        font-size: 8rem;
+    }
+    .btn {
+        font-size: 3rem;
+    }
+    .zero {
+        padding-left: 45px;
+    }
+}
